@@ -17,8 +17,9 @@ export type Upcoming = {
   cta?: { label: string; href: string };
 };
 
-// Obras que ya se hicieron.
-export type PastPlay = { title: string; year?: string };
+// Obras que ya se hicieron. slug arma la dirección de su página (/obras/<slug>/).
+// photos: rutas dentro de public/ (por ejemplo "/img/obras/aladin/1.webp").
+export type PastPlay = { slug: string; title: string; year?: string; photos: readonly string[] };
 
 export type Course = { title: string; level: string; schedule: string };
 
@@ -68,9 +69,9 @@ export const UPCOMING: readonly Upcoming[] = [
 
 // Obras que ya hizo la productora. Sumar el año cuando se sepa.
 export const PAST_PLAYS: readonly PastPlay[] = [
-  { title: "Aladín" },
-  { title: "Soy Real" },
-  { title: "Hamilton" },
+  { slug: "aladin", title: "Aladín", photos: [] },
+  { slug: "soy-real", title: "Soy Real", photos: [] },
+  { slug: "hamilton", title: "Hamilton", photos: [] },
 ];
 
 export const COURSES: readonly Course[] = [

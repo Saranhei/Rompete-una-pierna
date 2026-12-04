@@ -1,14 +1,15 @@
 import { Theatre } from "@/components/Theatre";
 import { Backstage } from "@/components/Backstage";
 import { Contact } from "@/components/Contact";
-import { BackstageDoors, Footer, Nav, Plays, School } from "@/components/Sections";
+import { Marquee } from "@/components/Marquee";
+import { BackstageDoors, Footer, Nav, School } from "@/components/Sections";
 
 const HomePage = () => (
   <>
     <Nav />
     <main>
       <Theatre />
-      <Plays />
+      <Marquee />
       <School />
       <BackstageDoors />
       <Contact />

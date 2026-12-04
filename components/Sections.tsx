@@ -1,62 +1,21 @@
-import { COURSES, PAST_PLAYS, UPCOMING } from "@/lib/content";
+import { COURSES } from "@/lib/content";
 import { asset } from "@/lib/scenes";
 
-export const Nav = () => (
+// home: "" en la página principal; en otras páginas, la dirección de inicio,
+// así los links llevan de vuelta a cada sección.
+export const Nav = ({ home = "" }: { home?: string }) => (
   <nav className="nav" aria-label="Principal">
-    <a className="logo" href="#inicio" aria-label="Rompete Una Pierna, inicio">
+    <a className="logo" href={`${home}#inicio`} aria-label="Rompete Una Pierna, inicio">
       <img src={asset("/img/logo.webp")} alt="" width={28} height={40} />
       Rompete Una Pierna
     </a>
     <div className="links">
-      <a href="#obras">Obras</a>
-      <a href="#escuela">Escuela</a>
-      <a href="#direccion">Dirección</a>
-      <a href="#contacto">Contacto</a>
+      <a href={`${home}#obras`}>Obras</a>
+      <a href={`${home}#escuela`}>Escuela</a>
+      <a href={`${home}#direccion`}>Dirección</a>
+      <a href={`${home}#contacto`}>Contacto</a>
     </div>
   </nav>
-);
-
-export const Plays = () => (
-  <section className="band obras" id="obras">
-    <div className="wrap">
-      <div className="head">
-        <h2>Obras</h2>
-        <p>Lo que se viene, lo que estamos ensayando y todo lo que ya subió al escenario.</p>
-      </div>
-      <div className="tickets">
-        {UPCOMING.map((play) => (
-          <article key={play.title} className="ticket">
-            <div className="body">
-              <p className="status">{play.status}</p>
-              <h3>{play.title}</h3>
-              <p>{play.text}</p>
-              {play.cta ? (
-                <a className="ticket-cta" href={play.cta.href}>
-                  {play.cta.label}
-                </a>
-              ) : (
-                <span className="when">{play.detail}</span>
-              )}
-            </div>
-            <div className="stub">
-              <span>{play.status === "Convocatoria abierta" ? "Audición" : "Julio"}</span>
-              <b>{play.status === "Convocatoria abierta" ? "¡Ya!" : "2027"}</b>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <h3 className="past-title">Obras pasadas</h3>
-      <ul className="past">
-        {PAST_PLAYS.map((play, index) => (
-          <li key={`${play.title}-${index}`}>
-            <span className="past-name">{play.title}</span>
-            {play.year ? <span className="past-year">{play.year}</span> : null}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
 );
 
 export const School = () => (

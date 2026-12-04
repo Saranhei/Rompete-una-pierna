@@ -34,6 +34,16 @@ export const SCENES = {
     mirrorFrame: { left: 30.5, top: 4.7, width: 41.9, height: 45.7 },
     mirrorGlass: { left: 33.6, top: 10, width: 35.7, height: 35.6 },
   },
+  facade: {
+    src: "/img/frente.webp",
+    alt: "Frente de un teatro antiguo de noche, con la marquesina iluminada",
+    // Letrero blanco de la marquesina, donde van los títulos.
+    board: { left: 19, top: 33, width: 61.5, height: 13 },
+  },
+  rehearsal: {
+    src: "/img/ensayo.webp",
+    alt: "Sala de ensayo con piso de madera, sillas y fotos de obras en la pared",
+  },
 } as const;
 
 export const regionStyle = (region: Region) => ({
