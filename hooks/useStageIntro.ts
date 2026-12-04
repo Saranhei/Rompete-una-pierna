@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TIMING, prefersReducedMotion } from "@/lib/motion";
+import { TIMING } from "@/lib/motion";
 
 export type StagePhase = { open: boolean; lit: boolean; firstTextOn: boolean };
 
@@ -10,8 +10,8 @@ export const useStageIntro = (): StagePhase => {
   const [phase, setPhase] = useState<StagePhase>({ open: false, lit: false, firstTextOn: false });
 
   useEffect(() => {
-    const instant = prefersReducedMotion();
-    const at = (delay: number) => (instant ? 0 : delay);
+    // Corre igual con "Reducir movimiento": abrir el telón es parte de la experiencia.
+    const at = (delay: number) => delay;
     const timers = [
       window.setTimeout(() => setPhase((p) => ({ ...p, open: true })), at(TIMING.curtainOpen)),
       window.setTimeout(() => setPhase((p) => ({ ...p, lit: true })), at(TIMING.lightsOn)),

@@ -73,10 +73,10 @@ export const BackstageDoors = () => (
     <h2>Detrás de escena</h2>
     <p>Atravesá el escenario y pasá a camerinos: ahí te esperan quienes dirigen y quienes suben a escena.</p>
     <div className="doors">
-      <a className="door" href="#direccion">
+      <a className="door-link" href="#direccion">
         Dirección
       </a>
-      <a className="door" href="#elenco">
+      <a className="door-link" href="#elenco">
         Elenco
       </a>
     </div>

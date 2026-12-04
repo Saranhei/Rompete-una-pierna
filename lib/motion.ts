@@ -5,12 +5,10 @@ export const TIMING = {
   curtainOpen: 350,
   lightsOn: 1700,
   firstText: 2100,
-  slideTravel: 980,
-  slideReveal: 420,
-  zoomFadeOut: 850,
-  zoomArrive: 1450,
-  fade: 550,
-  mirrorLights: 250,
+  slideTravel: 1250,
+  slideReveal: 600,
+  slideWings: 520,
+  fade: 600,
 } as const;
 
 export const prefersReducedMotion = (): boolean =>

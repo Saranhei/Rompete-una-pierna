@@ -18,7 +18,8 @@ export type Play = {
 
 export type Course = { title: string; level: string; schedule: string };
 
-export type Person = { name: string; role: string; bio: string };
+// photo: ruta dentro de public/ (por ejemplo "/img/elenco/julieta.webp"). Sin foto se muestran las iniciales.
+export type Person = { name: string; role: string; photo?: string };
 
 export type BackstageTab = "direccion" | "elenco";
 
@@ -26,8 +27,6 @@ export const BACKSTAGE_TABS: readonly BackstageTab[] = ["direccion", "elenco"];
 
 export const isBackstageTab = (value: string): value is BackstageTab =>
   BACKSTAGE_TABS.some((tab) => tab === value);
-
-const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.";
 
 export const SLIDES: readonly Slide[] = [
   {
@@ -65,17 +64,17 @@ export const COURSES: readonly Course[] = [
 
 export const PEOPLE: Record<BackstageTab, readonly Person[]> = {
   direccion: [
-    { name: "Lucía Ferrante", role: "Dirección general", bio: LOREM },
-    { name: "Martín Ocampo", role: "Dirección musical", bio: LOREM },
-    { name: "Sofía Arana", role: "Coreografía", bio: LOREM },
+    { name: "Lucía Ferrante", role: "Dirección general" },
+    { name: "Martín Ocampo", role: "Dirección musical" },
+    { name: "Sofía Arana", role: "Coreografía" },
   ],
   elenco: [
-    { name: "Julieta Romano", role: "Protagonista", bio: LOREM },
-    { name: "Tomás Herrera", role: "Actor", bio: LOREM },
-    { name: "Camila Ríos", role: "Actriz", bio: LOREM },
-    { name: "Nicolás Vega", role: "Actor", bio: LOREM },
-    { name: "Valentina Sosa", role: "Actriz", bio: LOREM },
-    { name: "Bruno Méndez", role: "Actor y cantante", bio: LOREM },
+    { name: "Julieta Romano", role: "Protagonista" },
+    { name: "Tomás Herrera", role: "Actor" },
+    { name: "Camila Ríos", role: "Actriz" },
+    { name: "Nicolás Vega", role: "Actor" },
+    { name: "Valentina Sosa", role: "Actriz" },
+    { name: "Bruno Méndez", role: "Actor y cantante" },
   ],
 };
 

@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { TIMING, prefersReducedMotion } from "@/lib/motion";
+import { TIMING } from "@/lib/motion";
 
-type Direction = 1 | -1;
+export type Direction = 1 | -1;
 
 const EXIT_CLASS: Record<Direction, string> = { 1: "exit-l", [-1]: "exit-r" };
 const ENTER_CLASS: Record<Direction, string> = { 1: "enter-r", [-1]: "enter-l" };
@@ -16,6 +16,8 @@ export const useCarousel = (
   slideRefs: RefObject<(HTMLDivElement | null)[]>,
   count: number,
   firstTextOn: boolean,
+  // Se llama cuando el texto que sale llega a la tela, para que se mueva.
+  onReachWings?: (direction: Direction) => void,
 ) => {
   const [current, setCurrent] = useState(0);
   const currentRef = useRef(0);
@@ -34,7 +36,8 @@ export const useCarousel = (
       if (!leaving || !entering) return;
 
       busy.current = true;
-      const instant = prefersReducedMotion();
+      // Con "Reducir movimiento" el CSS acorta el recorrido, pero no lo saltea.
+      const instant = false;
 
       leaving.classList.remove("on");
       leaving.classList.add(EXIT_CLASS[direction]);
@@ -45,6 +48,7 @@ export const useCarousel = (
       entering.classList.add("act");
 
       window.setTimeout(() => entering.classList.add("on"), instant ? 0 : TIMING.slideReveal);
+      if (onReachWings) window.setTimeout(() => onReachWings(direction), instant ? 0 : TIMING.slideWings);
       window.setTimeout(() => {
         leaving.classList.remove("act", "exit-l", "exit-r");
         busy.current = false;
@@ -53,7 +57,7 @@ export const useCarousel = (
       currentRef.current = next;
       setCurrent(next);
     },
-    [slideRefs],
+    [slideRefs, onReachWings],
   );
 
   const step = useCallback(
