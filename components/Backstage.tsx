@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { BACKSTAGE_TABS, PEOPLE, TAB_LABELS, isBackstageTab, type BackstageTab } from "@/lib/content";
 import { SCENES, asset, focusOn, regionStyle } from "@/lib/scenes";
-import { prefersReducedMotion } from "@/lib/motion";
 import { useViewport } from "@/hooks/useViewport";
 
 const RETURN_HASH = "inicio";
@@ -23,8 +22,6 @@ const ENTRY = {
 } as const;
 
 const TIMING_LEAVE = { fade: 600, settle: 1500 } as const;
-
-const REDUCED_ENTRY = { blackout: 0, room: 500, mirror: 700 } as const;
 
 const PERSON_SCROLL = 0.7; // cuánto scroll (en altos de pantalla) pasa a la persona siguiente
 const MIRROR_FILL = 0.92;
@@ -86,17 +83,8 @@ export const Backstage = () => {
     window.dispatchEvent(new Event("rompete:rescroll"));
     body.classList.add("travel", "zoom");
 
-    if (prefersReducedMotion()) {
-      at(REDUCED_ENTRY.blackout, () => fade(true));
-      at(REDUCED_ENTRY.room, () => {
-        body.classList.remove("travel");
-        setPageLocked(true);
-        setPhase("mirror");
-        fade(false);
-      });
-      return;
-    }
-
+    // El recorrido completo corre siempre, también con "Reducir movimiento":
+    // sin el pasillo el salto al espejo se siente brusco.
     at(ENTRY.blackout, () => fade(true));
     at(ENTRY.corridor, () => {
       body.classList.remove("travel");

@@ -1,7 +1,7 @@
 # Rompete Una Pierna
 
-Web de la productora y escuela de teatro Rompete Una Pierna, hecha con Next.js (exportación estática) y publicada en GitHub Pages:
-https://saranhei.github.io/Rompete-una-pierna/
+Web de la productora y escuela de teatro musical Rompete Una Pierna, hecha con Next.js (exportación estática) y publicada en GitHub Pages:
+https://saranhei.github.io/Rompete-una-pierna/ (pasa a minúscula si se renombra el repo)
 
 ## Cómo correrla
 

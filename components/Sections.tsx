@@ -51,8 +51,8 @@ export const School = () => (
   <section className="band escuela" id="escuela">
     <div className="wrap">
       <div className="head">
-        <h2>Escuela de teatro</h2>
-        <p>Clases para todas las edades, del primer ejercicio al estreno de fin de año.</p>
+        <h2>Escuela de teatro musical</h2>
+        <p>Actuación, canto y baile para todas las edades, del primer ensayo al estreno de fin de año.</p>
       </div>
       <ul className="clases">
         {COURSES.map((course) => (
@@ -85,7 +85,7 @@ export const BackstageDoors = () => (
 
 export const Footer = () => (
   <footer className="band" style={{ paddingBlock: 32, fontSize: 14, display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 8 }}>
-    <span>Rompete Una Pierna · Productora y escuela de teatro</span>
+    <span>Rompete Una Pierna · Productora y escuela de teatro musical</span>
     <span>Buenos Aires, Argentina</span>
   </footer>
 );

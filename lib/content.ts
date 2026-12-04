@@ -30,7 +30,7 @@ export const isBackstageTab = (value: string): value is BackstageTab =>
 
 export const SLIDES: readonly Slide[] = [
   {
-    kicker: "Productora y escuela de teatro",
+    kicker: "Productora y escuela de teatro musical",
     title: "Rompete Una Pierna",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     cta: { label: "Ver obras en cartel", href: "#obras" },
@@ -56,10 +56,10 @@ export const PLAYS: readonly Play[] = [
 ];
 
 export const COURSES: readonly Course[] = [
-  { title: "Teatro para adultos", level: "Inicial e intermedio", schedule: "Martes 19 h" },
-  { title: "Teatro adolescentes", level: "De 13 a 17 años", schedule: "Sábados 11 h" },
-  { title: "Comedia musical", level: "Actuación, canto y movimiento", schedule: "Miércoles 19 h" },
-  { title: "Entrenamiento actoral", level: "Con experiencia previa", schedule: "Jueves 20 h" },
+  { title: "Comedia musical adultos", level: "Inicial e intermedio", schedule: "Martes 19 h" },
+  { title: "Comedia musical adolescentes", level: "De 13 a 17 años", schedule: "Sábados 11 h" },
+  { title: "Canto para musicales", level: "Técnica vocal e interpretación", schedule: "Miércoles 19 h" },
+  { title: "Danza y coreografía", level: "Jazz y teatro musical", schedule: "Jueves 20 h" },
 ];
 
 export const PEOPLE: Record<BackstageTab, readonly Person[]> = {
