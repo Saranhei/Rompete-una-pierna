@@ -8,13 +8,17 @@ export type Slide = {
   cta: { label: string; href: string };
 };
 
-export type Play = {
+// Obras que se están armando ahora: convocatoria abierta o en producción.
+export type Upcoming = {
+  status: "Convocatoria abierta" | "En producción";
   title: string;
-  synopsis: string;
-  when: string;
-  day: string;
-  month: string;
+  text: string;
+  detail: string;
+  cta?: { label: string; href: string };
 };
+
+// Obras que ya se hicieron.
+export type PastPlay = { title: string; year: string };
 
 export type Course = { title: string; level: string; schedule: string };
 
@@ -36,10 +40,10 @@ export const SLIDES: readonly Slide[] = [
     cta: { label: "Ver obras en cartel", href: "#obras" },
   },
   {
-    kicker: "Estreno de temporada",
-    title: "Lorem ipsum en tres actos",
+    kicker: "Convocatoria abierta",
+    title: "Audiciones para La Bohème",
     text: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-    cta: { label: "Comprar entradas", href: "#obras" },
+    cta: { label: "Quiero audicionar", href: "#contacto" },
   },
   {
     kicker: "Escuela",
@@ -49,10 +53,27 @@ export const SLIDES: readonly Slide[] = [
   },
 ];
 
-export const PLAYS: readonly Play[] = [
-  { title: "La casa de los ecos", synopsis: "Una familia, un caserón y un secreto que nadie quiere nombrar.", when: "Sábados 20 h · Sala principal", day: "14", month: "Dic" },
-  { title: "Ensayo general", synopsis: "Comedia sobre una compañía que estrena mañana y no sabe el final.", when: "Viernes 21 h · Sala principal", day: "20", month: "Dic" },
-  { title: "Muestra de fin de año", synopsis: "Los grupos de la escuela suben a escena con sus trabajos del año.", when: "Domingo 18 h · Entrada libre", day: "22", month: "Dic" },
+export const UPCOMING: readonly Upcoming[] = [
+  {
+    status: "Convocatoria abierta",
+    title: "La Bohème",
+    text: "Estamos buscando elenco. Si cantás, actuás y querés ser parte, escribinos para audicionar.",
+    detail: "Audiciones abiertas",
+    cta: { label: "Quiero audicionar", href: "#contacto" },
+  },
+  {
+    status: "En producción",
+    title: "La Odisea",
+    text: "Ya estamos ensayando nuestra próxima obra de teatro musical.",
+    detail: "Estreno en julio de 2027",
+  },
+];
+
+// Completar con las obras reales (están en el Instagram de la productora).
+export const PAST_PLAYS: readonly PastPlay[] = [
+  { title: "Obra pasada", year: "2026" },
+  { title: "Obra pasada", year: "2025" },
+  { title: "Obra pasada", year: "2024" },
 ];
 
 export const COURSES: readonly Course[] = [

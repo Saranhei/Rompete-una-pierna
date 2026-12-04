@@ -1,4 +1,4 @@
-import { COURSES, PLAYS } from "@/lib/content";
+import { COURSES, PAST_PLAYS, UPCOMING } from "@/lib/content";
 
 export const Nav = () => (
   <nav className="nav" aria-label="Principal">
@@ -24,25 +24,42 @@ export const Plays = () => (
   <section className="band obras" id="obras">
     <div className="wrap">
       <div className="head">
-        <h2>Obras en cartel</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Elegí función y reservá tu butaca.</p>
+        <h2>Obras</h2>
+        <p>Lo que se viene, lo que estamos ensayando y todo lo que ya subió al escenario.</p>
       </div>
       <div className="tickets">
-        {PLAYS.map((play) => (
+        {UPCOMING.map((play) => (
           <article key={play.title} className="ticket">
             <div className="body">
+              <p className="status">{play.status}</p>
               <h3>{play.title}</h3>
-              <p>{play.synopsis}</p>
-              <span className="when">{play.when}</span>
+              <p>{play.text}</p>
+              {play.cta ? (
+                <a className="ticket-cta" href={play.cta.href}>
+                  {play.cta.label}
+                </a>
+              ) : (
+                <span className="when">{play.detail}</span>
+              )}
             </div>
             <div className="stub">
-              <b>{play.day}</b>
-              <span>{play.month}</span>
+              <span>{play.status === "Convocatoria abierta" ? "Audición" : "Julio"}</span>
+              <b>{play.status === "Convocatoria abierta" ? "¡Ya!" : "2027"}</b>
             </div>
           </article>
         ))}
       </div>
-      <p className="sample">Obras, fechas y textos de ejemplo.</p>
+
+      <h3 className="past-title">Obras pasadas</h3>
+      <ul className="past">
+        {PAST_PLAYS.map((play, index) => (
+          <li key={`${play.title}-${index}`}>
+            <span className="past-name">{play.title}</span>
+            <span className="past-year">{play.year}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="sample">Las obras pasadas son de ejemplo hasta cargar las reales.</p>
     </div>
   </section>
 );

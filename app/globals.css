@@ -103,7 +103,15 @@ img{display:block}
 .ticket p{margin:0 0 12px;font-size:16px}
 .ticket .when{font-size:15px;color:var(--rojo);font-weight:500;white-space:nowrap}
 .stub{border-left:2px dashed var(--tinta);display:grid;place-content:center;text-align:center;background:var(--naranja);color:var(--tinta);font-family:"Bodoni Moda",serif;padding:8px}
-.stub b{font-size:34px;line-height:1}.stub span{font-size:14px}
+.stub b{font-size:30px;line-height:1}.stub span{font-size:14px}
+.status{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--rojo)}
+.ticket-cta{display:inline-block;min-height:44px;padding:10px 20px;background:var(--rojo);color:var(--crema);text-decoration:none;border-radius:3px;font-weight:500}
+.ticket-cta:hover{background:var(--rojo-o)}
+.past-title{font-size:clamp(26px,3vw,34px);margin:56px 0 16px}
+.past{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0 32px;border-top:1.5px solid var(--tinta)}
+.past li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid #1c121044}
+.past-name{font-family:"Bodoni Moda",serif;font-size:21px}
+.past-year{white-space:nowrap;color:var(--rojo);font-weight:500}
 
 /* Escuela */
 .escuela{background:var(--rojo);color:var(--crema)}

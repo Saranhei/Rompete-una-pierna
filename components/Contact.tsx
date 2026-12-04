@@ -23,7 +23,11 @@ export const Contact = () => {
             <dt>Dirección</dt>
             <dd>A completar</dd>
             <dt>Instagram</dt>
-            <dd>A completar</dd>
+            <dd>
+              <a href="https://www.instagram.com/rompeteunapiernaprod/" rel="noopener noreferrer" target="_blank">
+                @rompeteunapiernaprod
+              </a>
+            </dd>
             <dt>Email</dt>
             <dd>A completar</dd>
           </dl>
