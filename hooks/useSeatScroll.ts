@@ -6,7 +6,11 @@ import { clamp01 } from "@/lib/motion";
 // Lee cuánto se bajó dentro del teatro (0 a 1) y lo deja en la variable CSS --p.
 // El CSS usa --p para alejar el escenario y subir las butacas. Se escribe en el
 // DOM y no en estado de React para no re-renderizar en cada frame de scroll.
-export const useSeatScroll = (theatreRef: RefObject<HTMLElement | null>) => {
+export const useSeatScroll = (theatreRef: RefObject<HTMLElement | null>) => useScrollProgress(theatreRef, "--p");
+
+// Igual que arriba para cualquier tramo con contenido sticky: deja en `variable`
+// el avance del scroll dentro del elemento (0 al entrar, 1 al terminar).
+export const useScrollProgress = (theatreRef: RefObject<HTMLElement | null>, variable: `--${string}`) => {
   useEffect(() => {
     const theatre = theatreRef.current;
     if (!theatre) return;
@@ -17,7 +21,7 @@ export const useSeatScroll = (theatreRef: RefObject<HTMLElement | null>) => {
       const rect = theatre.getBoundingClientRect();
       const travel = rect.height - window.innerHeight;
       const progress = travel > 0 ? clamp01(-rect.top / travel) : 0;
-      theatre.style.setProperty("--p", progress.toFixed(4));
+      theatre.style.setProperty(variable, progress.toFixed(4));
     };
 
     const schedule = () => {
@@ -34,5 +38,5 @@ export const useSeatScroll = (theatreRef: RefObject<HTMLElement | null>) => {
       window.removeEventListener("rompete:rescroll", update);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [theatreRef]);
+  }, [theatreRef, variable]);
 };

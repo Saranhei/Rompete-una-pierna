@@ -113,7 +113,22 @@ img{display:block}
 
 /* Obras: frente del teatro con la marquesina */
 .obras-front{background:#07090f}
-.facade{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.exit-track{position:relative;height:320vh}
+/* El link "Obras" del menú cae al final del recorrido, con el frente ya armado */
+.exit-anchor{position:absolute;bottom:100vh;left:0;width:1px;height:1px;scroll-margin-top:0}
+.facade{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+/* Tramos del recorrido según --q (0 a 1):
+   0–.3 la cámara se aleja de las butacas, .2–.75 cruza el hall hacia las
+   puertas, .7–1 sale a la calle y retrocede hasta ver el frente entero. */
+.exit-layer{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.exit-seats img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:radial-gradient(ellipse 80% 85% at 50% 60%,#000 55%,#0000 100%);mask-image:radial-gradient(ellipse 80% 85% at 50% 60%,#000 55%,#0000 100%);transform:scale(calc(1 - min(var(--q,0) * 1.2, .35)));filter:brightness(calc(1 - min(var(--q,0) * 2.2, .7)))}
+.exit-seats{opacity:calc(1 - clamp(0, (var(--q,0) - .12) * 7, 1))}
+.exit-lobby{opacity:calc(clamp(0, (var(--q,0) - .08) * 6, 1) - clamp(0, (var(--q,0) - .68) * 8, 1));z-index:5}
+.exit-lobby .scene{transform:scale(calc(1 + clamp(0, (var(--q,0) - .22) * 1.9, 1.05)));transform-origin:84% 52%}
+.facade-scene{transform:scale(calc(1.55 - clamp(0, (var(--q,0) - .7) * 2.2, .55)))}
+.facade-shade,.facade-title,.facade-ui{opacity:clamp(0, (var(--q,0) - .86) * 8, 1)}
+.facade-ui{pointer-events:none}
+.facade-ui .facade-controls{pointer-events:auto}
 .facade .scene-img{filter:saturate(1.05)}
 .board{position:absolute;overflow:hidden;background:repeating-linear-gradient(#0000 0 calc(50% - 2px),#bdb39c55 calc(50% - 2px) 50%),linear-gradient(#fdf8ea,#f1e7cf);box-shadow:inset 0 0 1.4vw #d8c494,0 0 2.4vw #ffe7a855;transition:background .3s,box-shadow .3s}
 .board-text{position:absolute;inset:0;display:grid;grid-template-rows:62% 38%;align-items:center;transition:transform .42s cubic-bezier(.55,0,.8,.2),opacity .42s}
@@ -137,8 +152,8 @@ img{display:block}
 .lights-relight .scene{animation:relight .8s steps(1,end) forwards}
 @keyframes relight{0%{filter:brightness(.16) saturate(.5)}14%{filter:brightness(.85)}22%{filter:brightness(.25) saturate(.6)}36%{filter:brightness(1)}46%{filter:brightness(.5)}60%,100%{filter:none}}
 .facade-shade{position:absolute;inset:0;background:linear-gradient(#07090fcc,#07090f00 18%,#07090f00 48%,#07090fd9 78%,#07090f);pointer-events:none}
-.facade-ui{position:absolute;left:0;right:0;bottom:0;padding:0 max(4vw,16px) clamp(20px,4vh,40px);display:grid;justify-items:center;gap:10px}
-.facade-title{position:absolute;left:max(4vw,16px);top:88px;font-size:clamp(34px,4.6vw,52px);text-shadow:0 2px 14px #000}
+.facade-ui{position:absolute;z-index:7;left:0;right:0;bottom:0;padding:0 max(4vw,16px) clamp(20px,4vh,40px);display:grid;justify-items:center;gap:10px}
+.facade-title{position:absolute;z-index:7;left:max(4vw,16px);top:88px;font-size:clamp(34px,4.6vw,52px);text-shadow:0 2px 14px #000}
 .facade-controls{display:flex;align-items:center;gap:clamp(8px,3vw,32px);width:min(760px,100%)}
 .facade-card{flex:1;text-align:center;padding:18px 20px;background:#0d0908cc;border:1px solid #f2e8d233;border-radius:6px;backdrop-filter:blur(6px)}
 .facade-card h3{font-size:clamp(28px,3.4vw,40px);margin:2px 0 8px}

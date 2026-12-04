@@ -43,6 +43,12 @@ export const SCENES = {
     posterLeft: { left: 10.4, top: 61, width: 6.95, height: 18.6 },
     posterRight: { left: 83.1, top: 61, width: 6.9, height: 18.6 },
   },
+  lobby: {
+    src: "/img/hall.webp",
+    alt: "Hall de entrada del teatro con la boletería y las puertas hacia la calle",
+    // Puertas de salida, hacia donde camina la cámara.
+    exit: { left: 76, top: 28, width: 16, height: 48 },
+  },
   rehearsal: {
     src: "/img/ensayo.webp",
     alt: "Sala de ensayo con piso de madera, sillas y fotos de obras en la pared",

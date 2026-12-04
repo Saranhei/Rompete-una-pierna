@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useScrollProgress } from "@/hooks/useSeatScroll";
 import { PAST_PLAYS, UPCOMING } from "@/lib/content";
 import { SCENES, asset, regionStyle } from "@/lib/scenes";
 
@@ -46,7 +47,9 @@ export const Marquee = () => {
   const [lights, setLights] = useState<"on" | "off" | "relight">("on");
   const busy = useRef(false);
   const timers = useRef<number[]>([]);
+  const trackRef = useRef<HTMLDivElement>(null);
   const play = UPCOMING[current];
+  useScrollProgress(trackRef, "--q");
 
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
 
@@ -76,9 +79,21 @@ export const Marquee = () => {
   if (!play) return null;
 
   return (
-    <section className="obras-front" id="obras" aria-label="Obras">
+    <section className="obras-front" aria-label="Obras">
+      {/* Salida de la sala: al bajar, la cámara retrocede detrás de las butacas,
+          cruza el hall de la boletería y sale a la calle, frente al teatro. */}
+      <div className="exit-track" ref={trackRef}>
+      <div id="obras" className="exit-anchor" />
       <div className={`facade lights-${lights}`}>
-        <div className="scene">
+        <div className="exit-layer exit-seats" aria-hidden="true">
+          <img src={asset(SCENES.seats.src)} alt="" loading="lazy" draggable={false} />
+        </div>
+        <div className="exit-layer exit-lobby" aria-hidden="true">
+          <div className="scene">
+            <img className="scene-img" src={asset(SCENES.lobby.src)} alt="" loading="lazy" draggable={false} />
+          </div>
+        </div>
+        <div className="scene facade-scene">
           <img className="scene-img" src={asset(SCENES.facade.src)} alt={SCENES.facade.alt} loading="lazy" draggable={false} />
           <div className="board" style={regionStyle(SCENES.facade.board)} aria-hidden="true">
             <div className={`board-text ${motion}`}>
@@ -120,6 +135,7 @@ export const Marquee = () => {
             {current + 1} / {UPCOMING.length}
           </p>
         </div>
+      </div>
       </div>
 
       <div className="band past-band">
