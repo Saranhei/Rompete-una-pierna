@@ -32,7 +32,7 @@ export const BACKSTAGE_HASHES: readonly string[] = ["direccion", "elenco"];
 export const SLIDES: readonly Slide[] = [
   {
     kicker: "Productora y escuela de teatro musical",
-    title: "Rómpete Una Pierna",
+    title: "Rompete Una Pierna",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     cta: { label: "Ver obras en cartel", href: "#obras" },
   },

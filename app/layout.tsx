@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rómpete Una Pierna",
+  title: "Rompete Una Pierna",
   description: "Productora y escuela de teatro musical. Obras, convocatorias, clases y dirección.",
 };
 
