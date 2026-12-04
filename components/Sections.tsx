@@ -1,14 +1,11 @@
 import { COURSES, PAST_PLAYS, UPCOMING } from "@/lib/content";
+import { asset } from "@/lib/scenes";
 
 export const Nav = () => (
   <nav className="nav" aria-label="Principal">
-    <a className="logo" href="#inicio" aria-label="Rompete Una Pierna, inicio">
-      <i aria-hidden="true">
-        <b style={{ background: "var(--naranja)" }} />
-        <b style={{ background: "var(--crema)" }} />
-        <b style={{ background: "var(--rojo)" }} />
-      </i>
-      Rompete Una Pierna
+    <a className="logo" href="#inicio" aria-label="Rómpete Una Pierna, inicio">
+      <img src={asset("/img/logo.webp")} alt="" width={28} height={40} />
+      Rómpete Una Pierna
     </a>
     <div className="links">
       <a href="#obras">Obras</a>
@@ -101,8 +98,11 @@ export const BackstageDoors = () => (
 );
 
 export const Footer = () => (
-  <footer className="band" style={{ paddingBlock: 32, fontSize: 14, display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 8 }}>
-    <span>Rompete Una Pierna · Productora y escuela de teatro musical</span>
-    <span>Buenos Aires, Argentina</span>
+  <footer className="band footer">
+    <img src={asset("/img/logo-lineas.webp")} alt="Rómpete Una Pierna" width={124} height={200} />
+    <div>
+      <p>Productora y escuela de teatro musical</p>
+      <p>Buenos Aires, Argentina</p>
+    </div>
   </footer>
 );

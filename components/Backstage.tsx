@@ -195,14 +195,7 @@ export const Backstage = () => {
           <div className="bs-scene zoom-in" style={{ transform: roomTransform } as CSSProperties}>
             <img src={asset(SCENES.dressingRoom.src)} alt={SCENES.dressingRoom.alt} draggable={false} />
             <div className="glass" style={regionStyle(SCENES.dressingRoom.mirrorGlass)}>
-              <div className="sticker" aria-hidden="true">
-                <i>
-                  <b />
-                  <b />
-                  <b />
-                </i>
-                Rompete Una Pierna
-              </div>
+              <img className="sticker" src={asset("/img/logo.webp")} alt="" />
               {person ? (
                 <div className="who" key={`${tab}-${index}`} aria-live="polite">
                   <div className="photo">

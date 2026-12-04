@@ -67,6 +67,7 @@ Con "Reducir movimiento" activado las animaciones se ven igual (el telón, el te
 
 ## Fotos
 
+- `logo.webp` (versión con cajas: menú, sticker del espejo e ícono) y `logo-lineas.webp` (versión de líneas sin fondo: pie de página): logo de la productora.
 - `butacas.webp`: foto de Paolo Chiabrando en Unsplash (licencia Unsplash, uso comercial libre).
 - `telon.webp`, `pasillo.webp`, `camerino.webp`: generadas con Canva para este sitio.
 - Las zonas (mitades del telón, puerta, espejo) están medidas en `lib/scenes.ts`. Si se cambia una foto, hay que volver a medirlas.
@@ -74,7 +75,6 @@ Con "Reducir movimiento" activado las animaciones se ven igual (el telón, el te
 
 ## Pendiente
 
-- Logo real (reemplaza el sticker provisorio del espejo y el del menú).
 - Fotos del elenco.
 - Conectar el formulario a un servicio de envío.
 - Cargar los datos reales: obras, clases, elenco y contacto.

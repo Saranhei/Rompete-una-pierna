@@ -35,7 +35,7 @@ export const isBackstageTab = (value: string): value is BackstageTab =>
 export const SLIDES: readonly Slide[] = [
   {
     kicker: "Productora y escuela de teatro musical",
-    title: "Rompete Una Pierna",
+    title: "Rómpete Una Pierna",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     cta: { label: "Ver obras en cartel", href: "#obras" },
   },
