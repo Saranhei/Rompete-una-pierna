@@ -80,14 +80,12 @@ export const Marquee = () => {
 
   return (
     <section className="obras-front" aria-label="Obras">
-      {/* Salida de la sala: al bajar, la cámara retrocede detrás de las butacas,
-          cruza el hall de la boletería y sale a la calle, frente al teatro. */}
+      {/* Salida de la sala: este tramo se superpone con el final de la sala, así
+          el hall aparece en un fundido sobre las butacas; la cámara retrocede por
+          el hall de la boletería y sale a la calle, frente al teatro. */}
       <div className="exit-track" ref={trackRef}>
       <div id="obras" className="exit-anchor" />
       <div className={`facade lights-${lights}`}>
-        <div className="exit-layer exit-seats" aria-hidden="true">
-          <img src={asset(SCENES.seats.src)} alt="" loading="lazy" draggable={false} />
-        </div>
         <div className="exit-layer exit-lobby" aria-hidden="true">
           <div className="scene">
             <img className="scene-img" src={asset(SCENES.lobby.src)} alt="" loading="lazy" draggable={false} />
