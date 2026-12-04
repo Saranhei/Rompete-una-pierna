@@ -35,6 +35,7 @@ components/
   RevealText.tsx   Texto que aparece palabra por palabra
   Backstage.tsx    Camerino: pasillo, puerta, zoom al espejo y la dirección de a una persona
   Contact.tsx      Botón a Instagram y formulario de contacto
+  Marquee.tsx      Salida por el hall y frente del teatro con la marquesina (Obras)
   Sections.tsx     Menú, Obras, Escuela, Detrás de escena y pie
 hooks/
   useStageIntro.ts Secuencia de apertura: telón, luz y primer texto
@@ -56,7 +57,9 @@ Paleta de marca: negro `#0d0908`, rojo `#c63d2f`, naranja `#e2792f`, crema `#f2e
 |---|---|---|
 | Visitante | Entra a la web | Se abre el telón, se prende la luz cenital y aparece el texto del primer slide. |
 | Visitante | Toca una flechita, un punto o desliza el dedo | El texto camina hacia un costado y se mete detrás de la tela, que se mueve; el siguiente sale del otro lado. También funciona con ← y →. |
-| Visitante | Baja con el scroll | El escenario se aleja y suben las butacas vistas desde atrás. Después siguen Obras, Escuela, Detrás de escena y Contacto. |
+| Visitante | Baja con el scroll | El escenario se aleja y suben las butacas vistas desde atrás. Si sigue bajando, la cámara sale por la puerta de la sala, retrocede por el hall de la boletería y sale a la calle frente al teatro (Obras). Después siguen Escuela, Detrás de escena y Contacto. |
+| Visitante | Toca las flechitas de Obras | El título de la marquesina sale de costado, se apaga el teatro y vuelve a encenderse con la otra obra (convocatorias y obras en producción). |
+| Visitante | Toca una obra pasada | Abre su página `/obras/<slug>/`: sala de ensayo con el título y las fotos. |
 | Visitante | Toca Dirección | Zoom al escenario que se desenfoca mientras aparece el pasillo, del backstage, se abre la puerta, entra al camerino y la cámara se acerca al espejo. Link directo: `#direccion` (el viejo `#elenco` lleva al mismo lugar). |
 | Visitante | Hace scroll en el camerino | En el espejo aparece la persona siguiente (foto o iniciales, nombre y rol). |
 | Visitante | Toca "Volver a la sala" o Escape | Fundido y zoom de vuelta al escenario. |
@@ -69,6 +72,7 @@ Con "Reducir movimiento" activado las animaciones se ven igual (el telón, el te
 ## Fotos
 
 - `logo.webp` (versión con cajas: menú, sticker del espejo e ícono) y `logo-lineas.webp` (versión de líneas sin fondo: pie de página): logo de la productora.
+- `frente.webp` (frente del teatro), `hall.webp` (hall con la boletería) y `ensayo.webp` (sala de ensayo, provisoria): generadas con Canva.
 - `butacas.webp`: foto de Paolo Chiabrando en Unsplash (licencia Unsplash, uso comercial libre).
 - `telon.webp`, `pasillo.webp`, `camerino.webp`: generadas con Canva para este sitio.
 - Las zonas (mitades del telón, puerta, espejo) están medidas en `lib/scenes.ts`. Si se cambia una foto, hay que volver a medirlas.

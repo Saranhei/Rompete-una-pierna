@@ -45,9 +45,9 @@ export const SCENES = {
   },
   lobby: {
     src: "/img/hall.webp",
-    alt: "Hall del teatro: pasillo con la boletería al costado y una puerta al fondo",
-    // Puertas de salida, hacia donde camina la cámara.
-    exit: { left: 45, top: 30, width: 10, height: 32 },
+    alt: "Hall del teatro con la boletería al costado y la puerta de la Sala Principal al fondo",
+    // Puerta de la sala: la cámara sale por acá y retrocede por el hall.
+    salaDoor: { left: 41.7, top: 34.4, width: 13.4, height: 28.2 },
   },
   rehearsal: {
     src: "/img/ensayo.webp",

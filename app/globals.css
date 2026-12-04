@@ -116,16 +116,17 @@ img{display:block}
 .exit-track{position:relative;height:320vh}
 /* El link "Obras" del menú cae al final del recorrido, con el frente ya armado */
 .exit-anchor{position:absolute;bottom:100vh;left:0;width:1px;height:1px;scroll-margin-top:0}
-.facade{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.facade{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
 /* Tramos del recorrido según --q (0 a 1):
-   0–.3 la cámara se aleja de las butacas, .2–.75 cruza el hall hacia las
-   puertas, .7–1 sale a la calle y retrocede hasta ver el frente entero. */
+   0–.3 la cámara se aleja de las butacas, .1–.7 sale por la puerta de la sala
+   y retrocede por el hall, .7–1 sale a la calle y retrocede hasta ver el frente. */
 .exit-layer{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .exit-seats img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:radial-gradient(ellipse 80% 85% at 50% 60%,#000 55%,#0000 100%);mask-image:radial-gradient(ellipse 80% 85% at 50% 60%,#000 55%,#0000 100%);transform:scale(calc(1 - min(var(--q,0) * 1.2, .35)));filter:brightness(calc(1 - min(var(--q,0) * 2.2, .7)))}
 .exit-seats{opacity:calc(1 - clamp(0, (var(--q,0) - .12) * 7, 1))}
-.exit-lobby{opacity:calc(clamp(0, (var(--q,0) - .08) * 6, 1) - clamp(0, (var(--q,0) - .68) * 8, 1));z-index:5}
-.exit-lobby .scene{transform:scale(calc(1 + clamp(0, (var(--q,0) - .22) * 1.9, 1.05)));transform-origin:50% 46%}
-.facade-scene{transform:scale(calc(1.55 - clamp(0, (var(--q,0) - .7) * 2.2, .55)))}
+.exit-lobby{opacity:calc(clamp(0, (var(--q,0) - .08) * 10, 1) - clamp(0, (var(--q,0) - .68) * 8, 1));z-index:5}
+/* Se sale por la puerta de la sala (al fondo de la foto) y se retrocede por el hall */
+.exit-lobby .scene{transform:scale(calc(2.4 - clamp(0, (var(--q,0) - .1) * 2.4, 1.4)));transform-origin:48.5% 48%}
+.facade-scene{opacity:clamp(0, (var(--q,0) - .64) * 9, 1);transform:scale(calc(1.55 - clamp(0, (var(--q,0) - .7) * 2.2, .55)))}
 .facade-shade,.facade-title,.facade-ui{opacity:clamp(0, (var(--q,0) - .86) * 8, 1)}
 .facade-ui{pointer-events:none}
 .facade-ui .facade-controls{pointer-events:auto}
