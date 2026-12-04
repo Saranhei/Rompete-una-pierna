@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Rómpete Una Pierna",
-  description: "Productora y escuela de teatro musical. Obras en cartel, clases y elenco.",
+  description: "Productora y escuela de teatro musical. Obras, convocatorias, clases y dirección.",
 };
 
 export const viewport: Viewport = {

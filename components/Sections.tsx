@@ -11,7 +11,6 @@ export const Nav = () => (
       <a href="#obras">Obras</a>
       <a href="#escuela">Escuela</a>
       <a href="#direccion">Dirección</a>
-      <a href="#elenco">Elenco</a>
       <a href="#contacto">Contacto</a>
     </div>
   </nav>
@@ -85,13 +84,10 @@ export const School = () => (
 export const BackstageDoors = () => (
   <section className="band back" id="detras">
     <h2>Detrás de escena</h2>
-    <p>Atravesá el escenario y pasá a camerinos: ahí te esperan quienes dirigen y quienes suben a escena.</p>
+    <p>Atravesá el escenario y pasá al camerino: ahí te espera la dirección de la productora.</p>
     <div className="doors">
       <a className="door-link" href="#direccion">
-        Dirección
-      </a>
-      <a className="door-link" href="#elenco">
-        Elenco
+        Pasar al camerino
       </a>
     </div>
   </section>

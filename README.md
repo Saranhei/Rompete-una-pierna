@@ -33,8 +33,8 @@ app/
 components/
   Theatre.tsx      Escenario: telón real que se abre, luz, carrusel y butacas
   RevealText.tsx   Texto que aparece palabra por palabra
-  Backstage.tsx    Camerino: pasillo, puerta, zoom al espejo y elenco de a uno
-  Contact.tsx      Formulario de contacto (todavía no envía)
+  Backstage.tsx    Camerino: pasillo, puerta, zoom al espejo y la dirección de a una persona
+  Contact.tsx      Botón a Instagram y formulario de contacto
   Sections.tsx     Menú, Obras, Escuela, Detrás de escena y pie
 hooks/
   useStageIntro.ts Secuencia de apertura: telón, luz y primer texto
@@ -57,11 +57,12 @@ Paleta de marca: negro `#0d0908`, rojo `#c63d2f`, naranja `#e2792f`, crema `#f2e
 | Visitante | Entra a la web | Se abre el telón, se prende la luz cenital y aparece el texto del primer slide. |
 | Visitante | Toca una flechita, un punto o desliza el dedo | El texto camina hacia un costado y se mete detrás de la tela, que se mueve; el siguiente sale del otro lado. También funciona con ← y →. |
 | Visitante | Baja con el scroll | El escenario se aleja y suben las butacas vistas desde atrás. Después siguen Obras, Escuela, Detrás de escena y Contacto. |
-| Visitante | Toca Dirección o Elenco | Zoom al escenario, fundido, pasillo del backstage, se abre la puerta, entra al camerino y la cámara se acerca al espejo. Se puede compartir el link directo con `#direccion` o `#elenco`. |
+| Visitante | Toca Dirección | Zoom al escenario, fundido, pasillo del backstage, se abre la puerta, entra al camerino y la cámara se acerca al espejo. Link directo: `#direccion` (el viejo `#elenco` lleva al mismo lugar). |
 | Visitante | Hace scroll en el camerino | En el espejo aparece la persona siguiente (foto o iniciales, nombre y rol). |
 | Visitante | Toca "Volver a la sala" o Escape | Fundido y zoom de vuelta al escenario. |
-| Visitante | Envía el formulario | Ve un aviso de que es una vista previa: todavía no se envía nada. |
-| Quien administra | Cambia obras, clases o elenco | Edita `lib/content.ts` y hace push: se publica solo. |
+| Visitante | Toca "Escribinos por Instagram" | Se abre el Instagram de la productora. |
+| Visitante | Envía el formulario (nombre, email, teléfono opcional, mensaje) | Se manda al servicio configurado en `FORM_ENDPOINT` y la productora lo recibe por mail. Si no está configurado, se le pide que escriba por Instagram. |
+| Quien administra | Cambia obras, clases o dirección | Edita `lib/content.ts` y hace push: se publica solo. |
 
 Con "Reducir movimiento" activado las animaciones se ven igual (el telón, el texto, el espejo) pero más cortas, y el recorrido al camerino salta el pasillo.
 
@@ -76,11 +77,12 @@ Con "Reducir movimiento" activado las animaciones se ven igual (el telón, el te
 ## Pendiente
 
 - Fotos del elenco.
-- Conectar el formulario a un servicio de envío.
-- Cargar los datos reales: obras, clases, elenco y contacto.
+- Conectar el formulario: crear un formulario en un servicio como Formspree con el mail de la productora y cargar su dirección en GitHub, en **Settings → Secrets and variables → Actions → Variables**, con el nombre `FORM_ENDPOINT`.
+- Cargar los datos reales: obras pasadas y clases.
 
 ## Seguridad
 
-- No hay credenciales en el código. Si se conecta el formulario, las claves van en **Settings → Secrets** de GitHub y se leen desde el workflow, nunca en el repo. `.env*` está en `.gitignore`.
+- No hay credenciales en el código. La dirección del formulario se carga como variable del repo en GitHub y el workflow la pasa al build. `.env*` está en `.gitignore`.
+- El formulario tiene un campo trampa oculto (`_gotcha`) para frenar bots y límites de largo en cada campo.
 - Los textos se renderizan con React, que escapa el contenido; no se usa `dangerouslySetInnerHTML`.
 - El workflow pide solo los permisos que necesita (`contents: read`, `pages: write`, `id-token: write`).

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { BACKSTAGE_TABS, PEOPLE, TAB_LABELS, isBackstageTab, type BackstageTab } from "@/lib/content";
+import { BACKSTAGE_HASHES, DIRECTION } from "@/lib/content";
 import { SCENES, asset, focusOn, regionStyle } from "@/lib/scenes";
 import { useViewport } from "@/hooks/useViewport";
 
@@ -10,7 +10,7 @@ const RETURN_HASH = "inicio";
 // Recorrido: zoom al escenario → pasillo → se abre la puerta → camerino → espejo.
 type Phase = "off" | "corridor" | "door" | "walk" | "room" | "mirror";
 
-// Momentos del recorrido, en ms desde que se toca Dirección o Elenco.
+// Momentos del recorrido, en ms desde que se toca Dirección.
 const ENTRY = {
   stageZoom: 0,
   blackout: 800,
@@ -42,10 +42,9 @@ const setPageLocked = (locked: boolean) => {
 
 const isAfter = (phase: Phase, ...phases: Phase[]) => phases.includes(phase);
 
-// Camerino: se entra por el pasillo, se abre la puerta y la cámara se acerca
-// al espejo. Con scroll vertical van apareciendo las personas en el espejo.
+// Camerino de la dirección: se entra por el pasillo, se abre la puerta y la
+// cámara se acerca al espejo. Con scroll vertical aparece cada persona en el espejo.
 export const Backstage = () => {
-  const [tab, setTab] = useState<BackstageTab>("direccion");
   const [phase, setPhase] = useState<Phase>("off");
   const [index, setIndex] = useState(0);
   const viewport = useViewport();
@@ -63,8 +62,7 @@ export const Backstage = () => {
   };
   const fade = (on: boolean) => fadeRef.current?.classList.toggle("on", on);
 
-  const enter = useCallback((nextTab: BackstageTab, animate: boolean) => {
-    setTab(nextTab);
+  const enter = useCallback((animate: boolean) => {
     setIndex(0);
     scrollRef.current?.scrollTo({ top: 0 });
     if (openRef.current) return;
@@ -120,7 +118,7 @@ export const Backstage = () => {
   useEffect(() => {
     const route = (animate: boolean) => {
       const hash = window.location.hash.slice(1);
-      if (isBackstageTab(hash)) enter(hash, animate);
+      if (BACKSTAGE_HASHES.includes(hash)) enter(animate);
       else leave();
     };
     const onHashChange = () => route(true);
@@ -148,7 +146,7 @@ export const Backstage = () => {
     return () => window.clearTimeout(id);
   }, []);
 
-  const people = PEOPLE[tab];
+  const people = DIRECTION;
   const onScroll = () => {
     const scroller = scrollRef.current;
     if (!scroller) return;
@@ -180,7 +178,7 @@ export const Backstage = () => {
         className={`bs phase-${phase}`}
         role="dialog"
         aria-modal="true"
-        aria-label={`Camerino: ${TAB_LABELS[tab]}`}
+        aria-label="Camerino de la dirección"
         hidden={phase === "off"}
       >
         <div className={shown(isAfter(phase, "corridor", "door", "walk"))} aria-hidden="true">
@@ -197,7 +195,7 @@ export const Backstage = () => {
             <div className="glass" style={regionStyle(SCENES.dressingRoom.mirrorGlass)}>
               <img className="sticker" src={asset("/img/logo.webp")} alt="" />
               {person ? (
-                <div className="who" key={`${tab}-${index}`} aria-live="polite">
+                <div className="who" key={index} aria-live="polite">
                   <div className="photo">
                     {person.photo ? <img src={asset(person.photo)} alt="" /> : <span>{initials(person.name)}</span>}
                   </div>
@@ -217,28 +215,13 @@ export const Backstage = () => {
           ref={scrollRef}
           tabIndex={-1}
           onScroll={onScroll}
-          aria-label={`${TAB_LABELS[tab]}: deslizá para ver a cada persona`}
+          aria-label="Dirección: deslizá para ver a cada persona"
         >
           <div style={{ height: `calc(100vh + ${(people.length - 1) * PERSON_SCROLL * 100}vh)` }} />
         </div>
 
         <div className="bs-bar">
-          <div className="tabs" role="tablist" aria-label="Camerino">
-            {BACKSTAGE_TABS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className="tab"
-                role="tab"
-                aria-selected={item === tab}
-                onClick={() => {
-                  window.location.hash = item;
-                }}
-              >
-                {TAB_LABELS[item]}
-              </button>
-            ))}
-          </div>
+          <p className="bs-title">Dirección</p>
           <button
             type="button"
             className="btn"
@@ -250,7 +233,6 @@ export const Backstage = () => {
           </button>
         </div>
         <p className="bs-hint">Deslizá para ver a cada persona</p>
-        <p className="bs-sample">Nombres de ejemplo</p>
       </div>
     </>
   );

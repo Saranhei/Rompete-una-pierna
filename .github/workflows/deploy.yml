@@ -28,6 +28,9 @@ jobs:
       - run: npm run build
         env:
           PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          # Dirección del servicio que recibe el formulario de contacto.
+          # Se carga en Settings → Secrets and variables → Actions → Variables.
+          NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

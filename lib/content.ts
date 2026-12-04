@@ -1,5 +1,5 @@
 // Contenido del sitio. Todo lo que hay acá es de ejemplo hasta tener los datos reales:
-// para cambiar obras, clases o elenco solo hace falta editar este archivo.
+// para cambiar obras, clases o dirección solo hace falta editar este archivo.
 
 export type Slide = {
   kicker: string;
@@ -22,15 +22,12 @@ export type PastPlay = { title: string; year: string };
 
 export type Course = { title: string; level: string; schedule: string };
 
-// photo: ruta dentro de public/ (por ejemplo "/img/elenco/julieta.webp"). Sin foto se muestran las iniciales.
+// photo: ruta dentro de public/ (por ejemplo "/img/direccion/shoel.webp"). Sin foto se muestran las iniciales.
 export type Person = { name: string; role: string; photo?: string };
 
-export type BackstageTab = "direccion" | "elenco";
-
-export const BACKSTAGE_TABS: readonly BackstageTab[] = ["direccion", "elenco"];
-
-export const isBackstageTab = (value: string): value is BackstageTab =>
-  BACKSTAGE_TABS.some((tab) => tab === value);
+// Direcciones que abren el camerino. "elenco" queda por los links viejos:
+// el elenco cambia en cada obra, así que el camerino muestra solo la dirección.
+export const BACKSTAGE_HASHES: readonly string[] = ["direccion", "elenco"];
 
 export const SLIDES: readonly Slide[] = [
   {
@@ -83,23 +80,8 @@ export const COURSES: readonly Course[] = [
   { title: "Danza y coreografía", level: "Jazz y teatro musical", schedule: "Jueves 20 h" },
 ];
 
-export const PEOPLE: Record<BackstageTab, readonly Person[]> = {
-  direccion: [
-    { name: "Lucía Ferrante", role: "Dirección general" },
-    { name: "Martín Ocampo", role: "Dirección musical" },
-    { name: "Sofía Arana", role: "Coreografía" },
-  ],
-  elenco: [
-    { name: "Julieta Romano", role: "Protagonista" },
-    { name: "Tomás Herrera", role: "Actor" },
-    { name: "Camila Ríos", role: "Actriz" },
-    { name: "Nicolás Vega", role: "Actor" },
-    { name: "Valentina Sosa", role: "Actriz" },
-    { name: "Bruno Méndez", role: "Actor y cantante" },
-  ],
-};
+export const DIRECTION: readonly Person[] = [
+  { name: "Shoel Sardi", role: "Dirección general" },
+  { name: "Sofía Manazza", role: "Dirección general y coreografía" },
+];
 
-export const TAB_LABELS: Record<BackstageTab, string> = {
-  direccion: "Dirección",
-  elenco: "Elenco",
-};
