@@ -1,7 +1,7 @@
 # Rompete Una Pierna
 
 Web de la productora y escuela de teatro Rompete Una Pierna, hecha con Next.js (exportación estática) y publicada en GitHub Pages:
-https://saranhei.github.io/rompete-una-pierna/
+https://saranhei.github.io/Rompete-una-pierna/
 
 ## Cómo correrla
 
@@ -18,7 +18,7 @@ Cada push a `main` dispara `.github/workflows/deploy.yml`:
 
 1. Instala dependencias con `npm ci`.
 2. Corre el chequeo de tipos.
-3. Compila con `PAGES_BASE_PATH=/rompete-una-pierna`, porque en Pages el sitio vive en esa subcarpeta.
+3. Compila con `PAGES_BASE_PATH=/<nombre del repo>`, porque en Pages el sitio vive en esa subcarpeta (respeta mayúsculas).
 4. Sube `out/` y lo publica.
 
 En el repo, **Settings → Pages → Source** tiene que estar en **GitHub Actions**.
