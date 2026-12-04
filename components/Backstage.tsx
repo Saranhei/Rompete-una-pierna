@@ -11,14 +11,15 @@ const RETURN_HASH = "inicio";
 type Phase = "off" | "corridor" | "door" | "walk" | "room" | "mirror";
 
 // Momentos del recorrido, en ms desde que se toca Dirección.
+// Sin fundido a negro: el pasillo aparece encima mientras el escenario
+// sigue acercándose, para que el paso sea continuo.
 const ENTRY = {
-  stageZoom: 0,
-  blackout: 800,
-  corridor: 1200,
-  door: 1700,
-  walk: 2500,
-  room: 3900,
-  mirror: 4700,
+  corridor: 750,
+  stageSettle: 1700,
+  door: 1900,
+  walk: 2700,
+  room: 4100,
+  mirror: 4900,
 } as const;
 
 const TIMING_LEAVE = { fade: 600, settle: 1500 } as const;
@@ -83,13 +84,11 @@ export const Backstage = () => {
 
     // El recorrido completo corre siempre, también con "Reducir movimiento":
     // sin el pasillo el salto al espejo se siente brusco.
-    at(ENTRY.blackout, () => fade(true));
     at(ENTRY.corridor, () => {
-      body.classList.remove("travel");
       setPageLocked(true);
       setPhase("corridor");
-      fade(false);
     });
+    at(ENTRY.stageSettle, () => body.classList.remove("travel"));
     at(ENTRY.door, () => setPhase("door"));
     at(ENTRY.walk, () => setPhase("walk"));
     at(ENTRY.room, () => setPhase("room"));
@@ -182,10 +181,12 @@ export const Backstage = () => {
         hidden={phase === "off"}
       >
         <div className={shown(isAfter(phase, "corridor", "door", "walk"))} aria-hidden="true">
+          <div className="arrive">
           <div className="bs-scene walk" style={{ transform: corridorTransform } as CSSProperties}>
             <img src={asset(SCENES.corridor.src)} alt="" draggable={false} />
             <div className="door" style={regionStyle(SCENES.corridor.doorway)} />
             <div className="spill" />
+          </div>
           </div>
         </div>
 

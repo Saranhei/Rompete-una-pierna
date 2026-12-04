@@ -57,7 +57,7 @@ Paleta de marca: negro `#0d0908`, rojo `#c63d2f`, naranja `#e2792f`, crema `#f2e
 | Visitante | Entra a la web | Se abre el telón, se prende la luz cenital y aparece el texto del primer slide. |
 | Visitante | Toca una flechita, un punto o desliza el dedo | El texto camina hacia un costado y se mete detrás de la tela, que se mueve; el siguiente sale del otro lado. También funciona con ← y →. |
 | Visitante | Baja con el scroll | El escenario se aleja y suben las butacas vistas desde atrás. Después siguen Obras, Escuela, Detrás de escena y Contacto. |
-| Visitante | Toca Dirección | Zoom al escenario, fundido, pasillo del backstage, se abre la puerta, entra al camerino y la cámara se acerca al espejo. Link directo: `#direccion` (el viejo `#elenco` lleva al mismo lugar). |
+| Visitante | Toca Dirección | Zoom al escenario que se desenfoca mientras aparece el pasillo, del backstage, se abre la puerta, entra al camerino y la cámara se acerca al espejo. Link directo: `#direccion` (el viejo `#elenco` lleva al mismo lugar). |
 | Visitante | Hace scroll en el camerino | En el espejo aparece la persona siguiente (foto o iniciales, nombre y rol). |
 | Visitante | Toca "Volver a la sala" o Escape | Fundido y zoom de vuelta al escenario. |
 | Visitante | Toca "Escribinos por Instagram" | Se abre el Instagram de la productora. |
@@ -78,7 +78,7 @@ Con "Reducir movimiento" activado las animaciones se ven igual (el telón, el te
 
 - Fotos del elenco.
 - Conectar el formulario: crear un formulario en un servicio como Formspree con el mail de la productora y cargar su dirección en GitHub, en **Settings → Secrets and variables → Actions → Variables**, con el nombre `FORM_ENDPOINT`.
-- Cargar los datos reales: obras pasadas y clases.
+- Cargar los años de las obras pasadas y las clases reales.
 
 ## Seguridad
 

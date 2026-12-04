@@ -36,8 +36,9 @@ img{display:block}
 .house{--shrink:.42;--lift:-16vh;position:absolute;inset:0;overflow:hidden;transform-origin:50% 38%;transform:scale(calc(1 - var(--p,0) * var(--shrink))) translateY(calc(var(--p,0) * var(--lift)));will-change:transform}
 /* En pantallas verticales el escenario casi no se achica: conserva el ancho y sube */
 @media (max-aspect-ratio:1/1){.house{--shrink:.12;--lift:-18vh;transform-origin:50% 30%}}
-.travel .house{transition:transform 1.2s cubic-bezier(.7,0,.25,1)}
-.zoom .house{transform:scale(4) translateY(4vh)}
+.travel .house{transition:transform 1.6s cubic-bezier(.4,0,.2,1),filter 1.2s ease-in}
+/* Acercamiento al escenario: la cámara avanza y la imagen se desenfoca y oscurece */
+.zoom .house{transform:scale(3.2) translateY(3vh);filter:blur(6px) brightness(.45)}
 .void{position:absolute;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2e1711,#0a0605 68%);box-shadow:inset 0 -40px 60px -20px #000}
 .beam{position:absolute;top:-4%;left:50%;width:calc(var(--vis,1) * 62%);height:112%;translate:-50% 0;background:linear-gradient(#fff0d099,#ffe2b514 82%,#0000);clip-path:polygon(46% 0,54% 0,96% 100%,4% 100%);filter:blur(18px);mix-blend-mode:screen;opacity:0;pointer-events:none}
 .pool{position:absolute;left:50%;bottom:-6%;width:calc(var(--vis,1) * 66%);height:22%;translate:-50% 0;background:radial-gradient(ellipse,#ffe3b070,#0000 68%);opacity:0}
@@ -84,10 +85,8 @@ img{display:block}
 @keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
 
 /* Butacas: suben desde abajo mientras el escenario se aleja */
-/* Solo se usan las filas de adelante de la foto, que son las que están en foco */
-.seats{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:8;pointer-events:none;overflow:hidden;transform:translateY(calc((1 - var(--p,0)) * 100%))}
-.seats img{position:absolute;left:0;bottom:0;width:100%;height:calc(100% / .43);object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(#0000 55%,#000 59%);mask-image:linear-gradient(#0000 55%,#000 59%);filter:contrast(1.06) saturate(1.05)}
-@media (max-aspect-ratio:1/1){.seats{height:40%}.seats img{height:calc(100% / .5)}}
+.seats{position:absolute;inset:0;z-index:8;pointer-events:none;transform:translateY(calc((1 - var(--p,0)) * 75%));opacity:min(1,calc(var(--p,0) * 4))}
+.seats img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(#0000 34%,#000 58%);mask-image:linear-gradient(#0000 34%,#000 58%)}
 .note{position:absolute;left:0;right:0;top:11vh;text-align:center;z-index:9;opacity:calc((var(--p,0) - .78) * 5);pointer-events:none;padding:0 16px}
 .note p{margin:0;font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(22px,3vw,34px);text-shadow:0 2px 16px #000}
 
@@ -154,7 +153,10 @@ form button:disabled{opacity:.6;cursor:default}
 /* Camerino */
 .fade{position:fixed;inset:0;background:#000;z-index:60;opacity:0;pointer-events:none;transition:opacity .5s}
 .fade.on{opacity:1}
-.bs{position:fixed;inset:0;z-index:50;background:#000;overflow:hidden}
+.bs{position:fixed;inset:0;z-index:50;overflow:hidden}
+/* El pasillo llega desde adelante y enfoca, encima del escenario que se acerca */
+.arrive{position:absolute;inset:0;animation:arrive 1.25s cubic-bezier(.2,.7,.2,1) both}
+@keyframes arrive{from{opacity:0;transform:scale(1.3);filter:blur(12px) brightness(1.4)}60%{opacity:1}to{opacity:1;transform:none;filter:none}}
 .bs[hidden]{display:none}
 .layer{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .8s}
 .layer.show{opacity:1}
@@ -195,7 +197,6 @@ form button:disabled{opacity:.6;cursor:default}
 @media (prefers-reduced-motion:reduce){
   .panel{transition-duration:1.4s}
   .slide{transition-duration:.8s}
-  .travel .house{transition-duration:.6s}
   .zoom-in{transition-duration:.9s}
   .hint::after{animation:none}
 }

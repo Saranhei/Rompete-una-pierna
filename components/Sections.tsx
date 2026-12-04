@@ -51,11 +51,10 @@ export const Plays = () => (
         {PAST_PLAYS.map((play, index) => (
           <li key={`${play.title}-${index}`}>
             <span className="past-name">{play.title}</span>
-            <span className="past-year">{play.year}</span>
+            {play.year ? <span className="past-year">{play.year}</span> : null}
           </li>
         ))}
       </ul>
-      <p className="sample">Las obras pasadas son de ejemplo hasta cargar las reales.</p>
     </div>
   </section>
 );

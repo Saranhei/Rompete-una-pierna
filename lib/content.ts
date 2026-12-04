@@ -18,7 +18,7 @@ export type Upcoming = {
 };
 
 // Obras que ya se hicieron.
-export type PastPlay = { title: string; year: string };
+export type PastPlay = { title: string; year?: string };
 
 export type Course = { title: string; level: string; schedule: string };
 
@@ -66,11 +66,11 @@ export const UPCOMING: readonly Upcoming[] = [
   },
 ];
 
-// Completar con las obras reales (están en el Instagram de la productora).
+// Obras que ya hizo la productora. Sumar el año cuando se sepa.
 export const PAST_PLAYS: readonly PastPlay[] = [
-  { title: "Obra pasada", year: "2026" },
-  { title: "Obra pasada", year: "2025" },
-  { title: "Obra pasada", year: "2024" },
+  { title: "Aladín" },
+  { title: "Soy Real" },
+  { title: "Hamilton" },
 ];
 
 export const COURSES: readonly Course[] = [
