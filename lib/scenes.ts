@@ -38,7 +38,10 @@ export const SCENES = {
     src: "/img/frente.webp",
     alt: "Frente de un teatro antiguo de noche, con la marquesina iluminada",
     // Letrero blanco de la marquesina, donde van los títulos.
-    board: { left: 19, top: 33, width: 61.5, height: 13 },
+    board: { left: 20, top: 33.1, width: 59.8, height: 14.2 },
+    // Marcos de los afiches a los costados de las puertas.
+    posterLeft: { left: 10.4, top: 61, width: 6.95, height: 18.6 },
+    posterRight: { left: 83.1, top: 61, width: 6.9, height: 18.6 },
   },
   rehearsal: {
     src: "/img/ensayo.webp",

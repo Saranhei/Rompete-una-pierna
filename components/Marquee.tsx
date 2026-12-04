@@ -3,21 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { PAST_PLAYS, UPCOMING } from "@/lib/content";
 import { SCENES, asset, regionStyle } from "@/lib/scenes";
-import type { CSSVars } from "@/lib/motion";
 
-const FLIP_MS = 700;
+// Tiempos del cambio de obra, en ms: el título sale de costado, se apaga el
+// teatro, entra el título nuevo a oscuras y las luces vuelven titilando.
+const CHANGE = { lightsOff: 260, swap: 420, lightsOn: 900, done: 1700 } as const;
 
-// Una línea de la marquesina: cada letra es una placa que gira al cambiar,
-// como cuando se cambiaban las letras a mano en los teatros de antes.
-const BoardLine = ({ text, size }: { text: string; size: "sm" | "lg" }) => (
-  <span className={`board-line ${size}`} aria-hidden="true">
-    {Array.from(text).map((char, index) => (
-      <span key={`${index}-${char}`} className={char === " " ? "tile gap" : "tile"} style={{ "--i": index } as CSSVars}>
-        {char === " " ? " " : char}
-      </span>
-    ))}
-  </span>
-);
+type Direction = 1 | -1;
+type Motion = "" | "out-l" | "out-r" | "from-l" | "from-r" | "entering";
 
 const ArrowLeft = () => (
   <svg viewBox="0 0 44 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -35,43 +27,75 @@ const ArrowRight = () => (
   </svg>
 );
 
-// Obras: el frente de un teatro con la marquesina. Con las flechitas se
-// cambia la obra que anuncia el letrero. Debajo, las obras pasadas.
+type PosterProps = { title: string; status: string; side: "posterLeft" | "posterRight" };
+
+// Afiche de la obra en los marcos de los costados de la puerta.
+const Poster = ({ title, status, side }: PosterProps) => (
+  <div className="poster" style={regionStyle(SCENES.facade[side])} aria-hidden="true">
+    <span className="poster-brand">Rompete Una Pierna</span>
+    <span className="poster-title">{title}</span>
+    <span className="poster-status">{status}</span>
+  </div>
+);
+
+// Obras: el frente de un teatro con la marquesina. Con las flechitas cambia
+// la obra que anuncia el cartel. Debajo, las obras pasadas.
 export const Marquee = () => {
   const [current, setCurrent] = useState(0);
-  const [flipping, setFlipping] = useState(false);
-  const timer = useRef(0);
+  const [motion, setMotion] = useState<Motion>("");
+  const [lights, setLights] = useState<"on" | "off" | "relight">("on");
+  const busy = useRef(false);
+  const timers = useRef<number[]>([]);
   const play = UPCOMING[current];
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
 
-  const go = (direction: 1 | -1) => {
-    if (flipping) return;
-    setFlipping(true);
-    // A mitad del giro (placas de canto) se cambia el texto.
-    timer.current = window.setTimeout(() => {
+  const at = (delay: number, fn: () => void) => {
+    timers.current.push(window.setTimeout(fn, delay));
+  };
+
+  const go = (direction: Direction) => {
+    if (busy.current) return;
+    busy.current = true;
+    setMotion(direction === 1 ? "out-l" : "out-r");
+    at(CHANGE.lightsOff, () => setLights("off"));
+    at(CHANGE.swap, () => {
       setCurrent((index) => (index + direction + UPCOMING.length) % UPCOMING.length);
-      timer.current = window.setTimeout(() => setFlipping(false), FLIP_MS / 2);
-    }, FLIP_MS / 2);
+      setMotion(direction === 1 ? "from-r" : "from-l");
+      // Dos frames después, para que el título nuevo arranque desde el costado.
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => setMotion("entering")));
+    });
+    at(CHANGE.lightsOn, () => setLights("relight"));
+    at(CHANGE.done, () => {
+      setLights("on");
+      setMotion("");
+      busy.current = false;
+    });
   };
 
   if (!play) return null;
 
   return (
     <section className="obras-front" id="obras" aria-label="Obras">
-      <div className="facade">
+      <div className={`facade lights-${lights}`}>
         <div className="scene">
           <img className="scene-img" src={asset(SCENES.facade.src)} alt={SCENES.facade.alt} loading="lazy" draggable={false} />
-          <div className={flipping ? "board flipping" : "board"} style={regionStyle(SCENES.facade.board)}>
-            <BoardLine text={play.status.toUpperCase()} size="sm" />
-            <BoardLine text={play.title.toUpperCase()} size="lg" />
-            <BoardLine text={play.detail.toUpperCase()} size="sm" />
+          <div className="board" style={regionStyle(SCENES.facade.board)} aria-hidden="true">
+            <div className={`board-text ${motion}`}>
+              <span className="board-title">{play.title.toUpperCase()}</span>
+              <span className="board-sub">
+                <span>{play.status.toUpperCase()}</span>
+                <span>{play.detail.toUpperCase()}</span>
+              </span>
+            </div>
           </div>
+          <Poster title={play.title} status={play.status} side="posterLeft" />
+          <Poster title={play.title} status={play.status} side="posterRight" />
         </div>
         <div className="facade-shade" />
 
+        <h2 className="facade-title">Obras</h2>
         <div className="facade-ui">
-          <h2 className="facade-title">Obras</h2>
           <div className="facade-controls">
             <button type="button" className="arrow-btn" aria-label="Obra anterior" onClick={() => go(-1)}>
               <ArrowLeft />
